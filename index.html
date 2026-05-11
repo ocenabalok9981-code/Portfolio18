@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ডাইরেক্টরী শাসন | দ্য কায়োস কন্ট্রোল - ফরাসি বিপ্লবের গোলকধাঁধা</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0a0c;  /* royal charcoal */
+      font-family: 'Inter', sans-serif;
+      color: #ede7dd;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom scroll */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e1b1a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d6af5a;
+      border-radius: 12px;
+    }
+
+    h1, h2, h3, .gold-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 2rem 2rem 3rem;
+    }
+
+    /* Neon Gold Accents */
+    .neon-gold {
+      text-shadow: 0 0 6px rgba(214, 175, 90, 0.4);
+    }
+    .border-gold {
+      border-bottom: 2px solid #d6af5a;
+      width: fit-content;
+    }
+
+    /* Hero section */
+    .hero {
+      background: radial-gradient(circle at 20% 30%, #151217, #08070b);
+      border-radius: 60px;
+      padding: 3rem 2rem;
+      margin-bottom: 3rem;
+      text-align: center;
+      border: 1px solid rgba(214, 175, 90, 0.3);
+      box-shadow: 0 25px 35px -12px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      background: linear-gradient(135deg, #f3e2b0, #c69942);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero .tag {
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      margin-top: 0.5rem;
+      color: #e6cf93;
+    }
+    .compass-icon {
+      font-size: 4.5rem;
+      animation: wobble 4s infinite ease;
+      display: inline-block;
+      margin: 1rem 0;
+    }
+    @keyframes wobble {
+      0%,100% { transform: rotate(0deg); }
+      25% { transform: rotate(8deg); }
+      75% { transform: rotate(-8deg); }
+    }
+
+    /* card styles */
+    .glass-card {
+      background: rgba(20, 18, 22, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 48px;
+      margin-bottom: 2.8rem;
+      border: 1px solid rgba(214, 175, 90, 0.25);
+      transition: all 0.2s ease;
+      overflow: hidden;
+    }
+    .glass-card:hover {
+      border-color: #d6af5a;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+    }
+    .card-header-custom {
+      padding: 1.5rem 2rem;
+      background: rgba(0,0,0,0.4);
+      border-bottom: 1px solid #362e24;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .card-header-custom i {
+      font-size: 2.2rem;
+      color: #deb56b;
+    }
+    .card-header-custom h2 {
+      font-size: 1.9rem;
+      margin: 0;
+    }
+    .card-body {
+      padding: 1.8rem 2.2rem;
+    }
+
+    /* memory grid */
+    .grid-memory {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .memory-card {
+      background: #19161b;
+      border-radius: 32px;
+      padding: 1.2rem 1.4rem;
+      border-left: 5px solid #d6af5a;
+      transition: transform 0.2s;
+    }
+    .memory-card:hover {
+      transform: translateY(-5px);
+      background: #211d24;
+    }
+    .floating-chibi {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1100;
+      background: #1d181f;
+      border-radius: 80px;
+      padding: 0.6rem 1.2rem 0.6rem 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 0 0 2px #d6af5a, 0 8px 18px black;
+      font-weight: 500;
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .chibi-avatar {
+      background: #2c241f;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+    .cheat-sheet {
+      background: linear-gradient(145deg, #0f0e12, #18141c);
+      border-radius: 44px;
+      padding: 2rem;
+      text-align: center;
+      border: 2px solid gold;
+    }
+    .formula-5d {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.5rem 0;
+      font-weight: bold;
+    }
+    .badge-d {
+      background: #2a1e12;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      font-size: 1.1rem;
+      color: #f3d27a;
+      font-family: monospace;
+    }
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #352d24;
+    }
+    @media (max-width: 700px) {
+      .container { padding: 1rem; }
+      .hero h1 { font-size: 2rem; }
+      .card-header-custom h2 { font-size: 1.4rem; }
+    }
+    .red-flag {
+      color: #e6835c;
+    }
+    .key-number {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #e6bf72;
+    }
+  </style>
+</head>
+<body>
+
+<!-- কার্টুন গাইড : মিঃ ডাইরেক্টর (৫ মাথাওয়ালা) -->
+<div class="floating-chibi" id="chibiDirector">
+  <div class="chibi-avatar">
+    🐙👑
+  </div>
+  <div class="chibi-text">
+    <strong>মিঃ ডাইরেক্টর</strong><br>
+    <span id="dynamicTip">🎭 ৫ মাথা, এক বিশৃঙ্খলা!</span>
+  </div>
+</div>
+
+<div class="container">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="compass-icon">
+      <i class="fas fa-compass"></i>
+    </div>
+    <h1>⚡ THE CHAOS CONTROL ⚡</h1>
+    <div class="tag">ডাইরেক্টরী শাসন | ১৭৯৫ – ১৭৯৯ | যেখানে ফ্রান্সের হাল ধরল ৫ জন মাঝি</div>
+    <p style="max-width: 700px; margin: 1.2rem auto 0;">রোবসপিয়রের সন্ত্রাসের শেষে জন্ম নেওয়া এক অস্থির শাসন, যা শেষ পর্যন্ত নেপোলিয়নের পথ খুলে দিয়েছিল। <i class="fas fa-skull red-flag"></i> <strong>সহজ সংজ্ঞা:</strong> ৫ জন পরিচালকের অযোগ্য শাসনই 'ডাইরেক্টরী'।</p>
+  </div>
+
+  <!-- ১. গঠন ও কাঠামো: 5-500-250 মেমোরি -->
+  <div class="glass-card">
+    <div class="card-header-custom">
+      <i class="fas fa-dice-d6"></i>
+      <h2>🏛️ ৫-মাথার দানব : শাসনের রূপরেখা</h2>
+      <div class="memory-mantra" style="background:#251e14; border-radius:30px; padding:0.2rem 1rem;">🧠 মেমরি হ্যাক : <strong class="gold-text">5 - 500 - 250</strong></div>
+    </div>
+    <div class="card-body">
+      <p>১৭৯৫ সালের সংবিধান অনুযায়ী ফ্রান্সের নির্বাহী ক্ষমতা <strong>৫ জন ডাইরেক্টর</strong> (পরিচালক) এর হাতে ন্যস্ত ছিল। এদের কাজ ছিল সবচেয়ে বড় ব্যর্থতা। আইনসভা ছিল দ্বিকক্ষ বিশিষ্ট — </p>
+      <div class="grid-memory">
+        <div class="memory-card"><i class="fas fa-users icon-gold"></i> <span class="key-number">৫</span> <strong>জন ডাইরেক্টর</strong><br>রাষ্ট্রের প্রধান executive, ৫ বছরের মেয়াদ। প্রতিবছর একজন পরিবর্তন হতো।</div>
+        <div class="memory-card"><i class="fas fa-gavel"></i> <span class="key-number">৫০০</span> <strong>Council of Five Hundred</strong><br>আইনের প্রস্তাবকারী সভা। নিচের কক্ষ।</div>
+        <div class="memory-card"><i class="fas fa-landmark"></i> <span class="key-number">২৫০</span> <strong>Council of Ancients (প্রাচীন পরিষদ)</strong><br>আইন পাস বা বাতিল করার ক্ষমতা।</div>
+      </div>
+      <div class="quote-nap" style="border-left-color:#dbb05c;">💡 ধারণা ছিল— ক্ষমতা ভাগ করে কাউকে একনায়ক হতে দেবে না। কিন্তু বাস্তবে <span class="red-flag">অচলাবস্থা ও দ্বন্দ্ব</span> সৃষ্টি করলো মাত্র।</div>
+    </div>
+  </div>
+
+  <!-- ২. পতনের গর্ত (কারণসমূহ) বিস্তারিত কার্ড -->
+  <div class="glass-card">
+    <div class="card-header-custom">
+      <i class="fas fa-chart-line"></i>
+      <h2>📉 পতনের ৫টি স্তম্ভ (THE 5 Ds)</h2>
+    </div>
+    <div class="card-body">
+      <div class="grid-memory">
+        <div class="memory-card"><i class="fas fa-hand-holding-usd red-flag"></i> <strong> Dishonesty (দুর্নীতি)</strong><br>ডাইরেক্টররা ব্যক্তিস্বার্থে মত্ত। <strong>বারাস</strong> দুর্নীতির প্রতীক — বিলাসী জীবন ও ঘুষ। সাধারণ মানুষের আস্থা চরমে হারায়।</div>
+        <div class="memory-card"><i class="fas fa-chart-line red-flag"></i> <strong>Disorder (অরাজকতা)</strong><br>আইনসভা ও ডাইরেক্টরদের মধ্যে টানাপোড়েন। সংবিধান ছিল দুর্বল ও অস্পষ্ট, ফলে স্থায়ী বিশৃঙ্খলা।</div>
+        <div class="memory-card"><i class="fas fa-money-bill-wave red-flag"></i> <strong>Debt & Inflation (অর্থনৈতিক ধ্বস)</strong><br><strong>Assignats</strong> (কাগজি মুদ্রা) মূল্যহীন হয়ে যায়। মুদ্রাস্ফীতি চরমে — নোট দিয়ে দেওয়াল সাজানো, কিন্তু রুটি কিনতে পারে না মানুষ।</div>
+        <div class="memory-card"><i class="fas fa-fist-raised red-flag"></i> <strong>Defeat & Military Crisis</strong><br>দ্বিতীয় জোটের (অস্ট্রিয়া, রাশিয়া, ইংল্যান্ড) চাপ। যুদ্ধে পরাজয়, অভ্যন্তরে রাজতন্ত্রপন্থী+জ্যাকোবিন বিদ্রোহ।</div>
+        <div class="memory-card"><i class="fas fa-crown red-flag"></i> <strong>Dictator's Entry (নেপোলিয়নের উত্থান)</strong><br>বিদ্রোহ দমনে সেনাবাহিনীর ওপর নির্ভরতা নেপোলিয়নকে জনপ্রিয় করে তোলে। ১৮ ব্রুমেয়ার (১৭৯৯) অভ্যুত্থানে ডাইরেক্টরী উৎখাত।</div>
+      </div>
+      <div class="quote-nap mt-2"><i class="fas fa-scroll"></i> <strong>অভ্যন্তরীণ বিদ্রোহ ও রাজনৈতিক চাপ: </strong>একদিকে রাজতন্ত্রপন্থী, অন্যদিকে জ্যাকোবিনরা — ডাইরেক্টরী দুই ঘাতের মধ্যে পড়ে পঙ্গু। মানুষ শক্ত হাতের নেতৃত্ব চেয়েছিল, আর নেপোলিয়ন এলেন ত্রাতা হয়ে।</div>
+    </div>
+  </div>
+
+  <!-- ৩. অভ্যুত্থান ও নেপোলিয়ন -->
+  <div class="glass-card">
+    <div class="card-header-custom">
+      <i class="fas fa-bolt"></i>
+      <h2>⚔️ ১৮ ব্রুমেয়ার: নেপোলিয়নের চূড়ান্ত ছোবল</h2>
+    </div>
+    <div class="card-body">
+      <div style="display: flex; flex-wrap: wrap; gap: 1.5rem;">
+        <div style="flex: 1; min-width: 200px;">
+          <i class="fas fa-calendar-day" style="font-size: 2rem; color: #c7a252;"></i>
+          <h3 style="margin: 0.5rem 0;">৯ নভেম্বর ১৭৯৯</h3>
+          <p>ডাইরেক্টরী শাসনের শেষ দিন। নেপোলিয়ন বোনাপার্ট এক সামরিক অভ্যুত্থানে আইনসভা ভেঙে দেন এবং ৫ জন ডাইরেক্টরকে সরিয়ে <strong>কনসুলেট শাসন</strong> প্রতিষ্ঠা করেন। ফ্রান্স তখন থেকে নেপোলিয়নের ছায়ায় চলে যায়।</p>
+        </div>
+        <div style="flex: 1; background: #191418; border-radius: 32px; padding: 1rem;">
+          <i class="fas fa-quote-left"></i> "ডাইরেক্টরীর অযোগ্যতা না থাকলে নেপোলিয়নের উত্থান এত সহজ হতো না। জনগণ ক্লান্ত ছিল, তাই সেনাপতিকে ত্রাতা ভেবেছিল।"
+        </div>
+      </div>
+      <div class="red-flag" style="margin-top: 1.2rem;"><i class="fas fa-flag-checkered"></i> ফলাফল: মাত্র চার বছরের ডাইরেক্টরী শাসনের অবসান, শুরু হয় নেপোলিয়নের যুগান্তকারী সাম্রাজ্য।</div>
+    </div>
+  </div>
+
+  <!-- ৪. মুখস্থ শর্টকাট: 5D ফর্মুলা + 4 দ সূত্র -->
+  <div class="cheat-sheet">
+    <h2><i class="fas fa-brain"></i> পরীক্ষার লাস্ট টিকিট — শর্টকাট টেকনিক</h2>
+    <div class="formula-5d">
+      <span class="badge-d">🔴 Dishonesty</span>
+      <span class="badge-d">📉 Disorder</span>
+      <span class="badge-d">💸 Debt</span>
+      <span class="badge-d">⚔️ Defeat</span>
+      <span class="badge-d">👑 Dictator's Entry</span>
+    </div>
+    <p><strong>⭐ 5-D ফর্মুলা</strong> : পাঁচটি D মুখস্থ করলেই পুরো পতনের কারণ চলে আসবে।</p>
+    <hr style="margin: 1rem 0; border-color: #5f4d31;">
+    <div style="background: #221e1b; border-radius: 32px; padding: 1rem;">
+      <h3><i class="fas fa-language"></i> বাংলা ট্রিক: <span style="color: #ecc46b;">‘৪ দ’</span> সূত্র</h3>
+      <div class="grid-memory" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+        <div><i class="fas fa-skull"></i> <strong>দুর্নীতি</strong> (ডাইরেক্টরদের চরম স্বার্থপরতা)</div>
+        <div><i class="fas fa-tent"></i> <strong>দুর্বলতা</strong> (সংবিধান ও শাসন)</div>
+        <div><i class="fas fa-bread-slice"></i> <strong>দুর্ভিক্ষ</strong> (অর্থনৈতিক সংকট, মুদ্রাস্ফীতি)</div>
+        <div><i class="fas fa-shield-alt"></i> <strong>দমন</strong> (বিদ্রোহ দমনে সেনাবাহিনীর ওপর নির্ভরশীলতা ➜ নেপোলিয়ন)</div>
+      </div>
+      <p class="mt-2">🤝 এই <strong>'৪ দ'</strong> মুখস্ত থাকলে ৮ নম্বরের উত্তর লিখতে পারবে অনায়াসে।</p>
+    </div>
+    <div style="margin-top: 1.5rem;">
+      <i class="fas fa-lightbulb"></i> <strong>সংখ্যার জাদু:</strong> <span class="gold-text">৫-৫০০-২৫০</span> + ৫ডি = পুরো ডাইরেক্টরী শাসন তালুতে!
+    </div>
+  </div>
+
+  <!-- ৫. বিস্তারিত উপাদান: সকল ডাইরেক্টরী পতনের কারণ বর্ধিত -->
+  <div class="glass-card">
+    <div class="card-header-custom">
+      <i class="fas fa-history"></i>
+      <h2>📖 বিস্তারিত বিশ্লেষণ: কেন ব্যর্থ হলো ডাইরেক্টরী?</h2>
+    </div>
+    <div class="card-body">
+      <ul style="list-style: none; padding-left: 0;">
+        <li style="margin-bottom: 1rem;"><i class="fas fa-crown red-flag"></i> <strong>প্রশাসনিক অযোগ্যতা ও দুর্নীতি :</strong> পাঁচ ডাইরেক্টরের মধ্যে কোন ঐক্য ছিল না — বরং তারা নিজেদের পকেট ভরাতেই ব্যস্ত। বিশেষ করে পল বারাস দুর্নীতির প্রতীক। এতে সাধারণ মানুষ সরকারের প্রতি চরম বিদ্বেষী হয়ে উঠে।</li>
+        <li style="margin-bottom: 1rem;"><i class="fas fa-chart-line red-flag"></i> <strong>চরম অর্থনৈতিক সংকট (Assignats):</strong> কাগজের মুদ্রার মান শূন্যের কোঠায়, দ্রব্যমূল্যের ঊর্ধ্বগতি, অভাব অনটন। মানুষ চায় পরিবর্তন।</li>
+        <li style="margin-bottom: 1rem;"><i class="fas fa-people-arrows red-flag"></i> <strong>অভ্যন্তরীণ বিদ্রোহ ও চাপ :</strong> রাজতন্ত্রপন্থীরা আবার বোরবন রাজত্ব চায়, বামপন্থী জ্যাকোবিনরা গণতন্ত্র চায় — ডাইরেক্টরী কোন পক্ষকেই সামলাতে পারেনি।</li>
+        <li style="margin-bottom: 1rem;"><i class="fas fa-gavel red-flag"></i> <strong>দুর্বল সংবিধান ও ক্ষমতার দ্বন্দ্ব:</strong> ১৭৯৫-এর সংবিধানে আইনসভা ও নির্বাহীর মধ্যে স্পষ্ট বিভাজন ছিল না, ফলে প্রায়ই স্থবিরতা সৃষ্টি হতো।</li>
+        <li style="margin-bottom: 1rem;"><i class="fas fa-ship red-flag"></i> <strong>সামরিক বিপর্যয় ও নেপোলিয়নের উত্থান:</strong> দ্বিতীয় জোট যুদ্ধে ফ্রান্সের পরাজয় এবং নেপোলিয়নের মিশর যাত্রা; পরে জনগণ এক শক্তিশালী নেতা খুঁজে পায় নেপোলিয়নকে।</li>
+      </ul>
+      <div class="quote-nap" style="background: #1a1519; border-radius: 32px; padding: 1rem;"><i class="fas fa-quote-right"></i> “ডাইরেক্টরী শাসন ইতিহাসের সবচেয়ে অস্থিতিশীল পর্বগুলোর একটি — যেখানে ৫ জন শাসকের চেয়ে বিশৃঙ্খলাই বড় ছিল।”</div>
+    </div>
+  </div>
+
+  <!-- টাইমলাইন -->
+  <div class="glass-card" style="background: #0e0b10;">
+    <div class="card-body">
+      <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+        <span><i class="fas fa-hourglass-start"></i> ১৭৯৫ (অক্টোবর) : ডাইরেক্টরী শুরু</span>
+        <span><i class="fas fa-fist-raised"></i> ১৭৯৭ : ফলো দিবসের অভ্যুত্থান (ফ্রুক্টিডোর)</span>
+        <span><i class="fas fa-money-bill"></i> ১৭৯৭-৯৯ : অ্যাসাইনাইন ধ্বংস</span>
+        <span><i class="fas fa-crown"></i> ৯ নভেম্বর ১৭৯৯ : ১৮ ব্রুমেয়ার</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <i class="fas fa-landmark"></i> দ্য কায়োস কন্ট্রোল — ফরাসি বিপ্লবের ডাইরেক্টরী অধ্যায় <br>
+    “ডাইরেক্টরীর পতনই নেপোলিয়নের উত্থানের সোপান।” <br>
+    <span style="color: #e5bc77;">© ২০২৬ • ইতিহাসের কঠিন অধ্যায়কে করে তুলুন সাবলীল ও মজাদার</span>
+  </footer>
+</div>
+
+<script>
+  // কার্টুন টিপ রোটেটর
+  const tipSpan = document.getElementById('dynamicTip');
+  const tips = [
+    "🎭 ৫ মাথা, এক বিশৃঙ্খলা!",
+    "🧠 5-500-250 কোড মনে আছে?",
+    "🗡️ Dishonesty + Debt = পতন",
+    "⚔️ নেপোলিয়ন আসার পথ তৈরি করে দিল ডাইরেক্টরীরা",
+    "📜 '৪ দ' সূত্র: দুর্নীতি, দুর্বলতা, দুর্ভিক্ষ, দমন!",
+    "🏛️ ৫ জন মাঝি, কিন্তু নৌকা ডুবছিল!"
+  ];
+  let idx = 0;
+  setInterval(() => {
+    if(tipSpan) {
+      tipSpan.style.opacity = '0.7';
+      setTimeout(() => {
+        tipSpan.innerHTML = tips[idx % tips.length];
+        tipSpan.style.opacity = '1';
+        idx++;
+      }, 150);
+    }
+  }, 4200);
+
+  // floating chibi click
+  const chibiDiv = document.getElementById('chibiDirector');
+  chibiDiv?.addEventListener('click', () => {
+    alert("📌 মনে রেখো: ডাইরেক্টরী পড়লে 5D ফর্মুলা আর 4 দ সূত্র — এটাই মুখস্থের গ্যারান্টি!");
+  });
+</script>
+</body>
+</html>
